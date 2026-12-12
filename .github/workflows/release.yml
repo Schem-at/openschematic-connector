@@ -97,7 +97,7 @@ jobs:
             strip_cmd: ""
             use_zigbuild: false
           - platform: macos-aarch64
-            os: macos-14
+            os: macos-15
             target: aarch64-apple-darwin
             bin: flow-runner
             strip_cmd: strip -x
@@ -185,7 +185,7 @@ jobs:
       matrix:
         include:
           - platform: macos-aarch64
-            os: macos-14
+            os: macos-15
             target: aarch64-apple-darwin
             lib: libopenschematic_host.dylib
             strip_cmd: strip -x
