@@ -1,0 +1,17 @@
+.gradle/
+build/
+**/build/
+out/
+.idea/
+*.iml
+.DS_Store
+fabric/run/
+bukkit/run/
+*.log
+local.properties
+native/flow-runner/target/
+native/flow-runner/dist/
+
+# Python bytecode
+__pycache__/
+*.pyc

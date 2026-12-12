@@ -1,0 +1,49 @@
+# OpenSchematic Connector (Paper / Spigot) configuration
+
+# OpenSchematic site base URL (no trailing slash).
+# Point this to a self-hosted or local development instance if needed.
+base-url: "https://openschematic.org"
+
+# Trust self-signed TLS certificates (ONLY for local development).
+trust-all-certificates: false
+
+# Allow players using the OpenSchematic Fabric client mod to load/export their
+# WorldEdit clipboard directly over the openschematic:c plugin channel.
+allow-clipboard-ipc: true
+
+# Maximum schematic transfer size over IPC in bytes (default: 16 MiB).
+max-ipc-bytes: 16777216
+
+# Allow vanilla/non-modded players to link their own OpenSchematic account via /osc login.
+allow-per-player-login: true
+
+# Optional registered server credential for per-player trust requests (/trust/<code>).
+# Never acts as another player on its own — only initiates player-approved trust grants.
+server-credential: ""
+
+# Release update checking against official GitHub Releases for Schem-at/openschematic-connector.
+# mode:
+#   off    - never contact GitHub for update checks
+#   notify - check on startup and log / show available updates in /osc status and /osc update
+#   auto   - verify SHA-256 over HTTPS and stage the matching jar into plugins/update/ for the next restart
+updates:
+  mode: "notify"
+  check-on-startup: true
+
+# Sandboxed script execution (`/osc script ...`).
+# By default `allowlist-mode` is "curated" with an empty allowlist and empty scripts/ folder,
+# so a fresh install runs nothing until an admin places a script in plugins/OpenSchematicConnector/scripts/
+# or allowlists a site flow with `/osc script allow <id> [sha256]`.
+# Scripts never modify world blocks directly: outputs only load into the player's WorldEdit clipboard.
+scripts:
+  enabled: true
+  # local | remote | disabled
+  execution-mode: "local"
+  # curated | public | any
+  allowlist-mode: "curated"
+  max-concurrent-runs: 2
+  cooldown-seconds: 5
+  timeout-ms: 8000
+  max-memory-mb: 128
+  max-blocks: 500000
+  max-threads: 2

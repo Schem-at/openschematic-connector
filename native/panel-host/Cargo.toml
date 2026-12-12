@@ -1,0 +1,33 @@
+# OpenSchematic's panel-lib host: panel-lib-gpui's panel_host plus FlowNodes' editor views, built as one library that
+# panel-lib loads in place of its own (fabric.mod.json: "panel-lib-gpui:native-host": "openschematic_host").
+# panel-lib-gpui and FlowNodes are expected as sibling checkouts of this repository (../panel-lib-gpui, ../FlowNodes)
+# until they are published.
+[package]
+name = "openschematic-panel-host"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+name = "openschematic_host"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Without the default jni-onload feature: this library exports its own JNI_OnLoad (src/lib.rs).
+panel_host = { path = "../../../panel-lib-gpui/native/crates/panel_host", default-features = false }
+flow-editor-ui = { path = "../../../FlowNodes/crates/flow-editor-ui", features = ["graph"] }
+gpui = { package = "gpui-pre", version = "=0.3.14", default-features = false }
+gpui-component = { version = "=0.11.0", default-features = false }
+jni = "0.21"
+serde_json = "1"
+
+[patch.crates-io]
+# The same as panel-lib-gpui's native/Cargo.toml, so the whole library has one gpui-component: panel-lib's.
+gpui-component = { path = "../../../panel-lib-gpui/native/vendor/gpui-component" }
+gpui-pre-windows = { path = "../../../panel-lib-gpui/native/vendor/gpui-pre-windows" }
+
+[profile.release]
+debug = "line-tables-only"
+
+[workspace]

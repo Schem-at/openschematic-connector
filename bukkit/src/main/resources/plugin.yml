@@ -1,0 +1,43 @@
+name: OpenSchematicConnector
+version: '${version}'
+main: org.openschematic.connector.bukkit.OpenSchematicPlugin
+api-version: '${api_version}'
+description: OpenSchematic integration for Paper & Spigot with WorldEdit and Fabric client IPC support.
+authors: [OpenSchematic]
+website: https://openschematic.org
+softdepend: [WorldEdit, FastAsyncWorldEdit]
+
+commands:
+  openschematic:
+    description: Browse, load, and upload OpenSchematic builds.
+    usage: /osc <help|status|search|get|upload|login|logout|update|reload>
+    aliases: [osc, oschem]
+
+permissions:
+  openschematic.use:
+    description: Basic OpenSchematic commands (help, status, search).
+    default: true
+  openschematic.download:
+    description: Download schematics into your WorldEdit clipboard.
+    default: true
+  openschematic.upload:
+    description: Upload your WorldEdit clipboard under your linked OpenSchematic account.
+    default: true
+  openschematic.clipboard.ipc:
+    description: Allow Fabric client connector to load/export your WorldEdit clipboard over IPC.
+    default: true
+  openschematic.admin:
+    description: Reload configuration and manage plugin updates.
+    default: op
+  openschematic.script.run:
+    description: Run admin-curated or allowlisted OpenSchematic scripts into your WorldEdit clipboard.
+    default: true
+  openschematic.script.run.site:
+    description: Run non-allowlisted public scripts from openschematic.org (when allowlist-mode allows).
+    default: op
+  openschematic.script.run.custom:
+    description: Run custom/unreviewed scripts (disabled by default; must be granted explicitly).
+    default: false
+  openschematic.script.admin:
+    description: Manage server script allowlist and reload local server scripts.
+    default: op

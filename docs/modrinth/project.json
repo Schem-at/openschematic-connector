@@ -1,0 +1,72 @@
+{
+  "slug": "openschematic-connector",
+  "title": "OpenSchematic Connector",
+  "summary": "Browse, load, and upload OpenSchematic builds in-game with GPUI panels, Litematica, and WorldEdit.",
+  "project_type": "mod",
+  "license": "MIT",
+  "client_side": "optional",
+  "server_side": "optional",
+  "categories": [
+    "utility",
+    "decoration",
+    "management"
+  ],
+  "loaders": [
+    "fabric",
+    "paper",
+    "spigot"
+  ],
+  "game_versions": [
+    "1.21.8",
+    "1.21.9",
+    "1.21.10",
+    "1.21.11",
+    "26.1",
+    "26.2",
+    "26.3"
+  ],
+  "links": {
+    "source_url": "https://github.com/Schem-at/openschematic-connector",
+    "issues_url": "https://github.com/Schem-at/openschematic-connector/issues",
+    "wiki_url": "https://openschematic.org"
+  },
+  "dependencies": {
+    "fabric": [
+      {
+        "project_slug": "fabric-api",
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      },
+      {
+        "project_slug": "fabric-language-kotlin",
+        "project_id": "Ha28R6CL",
+        "dependency_type": "required"
+      },
+      {
+        "project_slug": "litematica",
+        "project_id": "bEpr0Arc",
+        "dependency_type": "optional"
+      },
+      {
+        "project_slug": "worldedit",
+        "project_id": "1u6JkXh5",
+        "dependency_type": "optional"
+      }
+    ],
+    "paper": [
+      {
+        "project_slug": "worldedit",
+        "project_id": "1u6JkXh5",
+        "dependency_type": "optional"
+      },
+      {
+        "project_slug": "fastasyncworldedit",
+        "project_id": "z4HZZnLr",
+        "dependency_type": "optional"
+      }
+    ]
+  },
+  "icon": "docs/modrinth/icon.png",
+  "body_file": "docs/modrinth/description.md",
+  "changelog_file": "CHANGELOG.md"
+}

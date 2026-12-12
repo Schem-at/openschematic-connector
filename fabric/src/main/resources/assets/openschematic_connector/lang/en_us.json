@@ -1,0 +1,8 @@
+{
+  "category.openschematic_connector": "OpenSchematic Connector",
+  "key.category.openschematic_connector.main": "OpenSchematic Connector",
+  "key.openschematic_connector.browse": "Open Schematic Browser",
+  "key.openschematic_connector.upload": "Open Schematic Upload",
+  "key.openschematic_connector.account": "Open Account & Settings",
+  "key.openschematic_connector.toggle_docks": "Hide / Restore OpenSchematic Docks"
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "openschematic_connector",
+  "version": "${version}",
+  "name": "OpenSchematic Connector",
+  "description": "Browse, load, and share OpenSchematic builds in Minecraft with GPUI panels, Litematica, and WorldEdit support.",
+  "authors": [
+    "OpenSchematic"
+  ],
+  "contact": {
+    "homepage": "https://openschematic.org",
+    "sources": "https://github.com/Schem-at/openschematic-connector",
+    "issues": "https://github.com/Schem-at/openschematic-connector/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/openschematic_connector/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      {
+        "adapter": "kotlin",
+        "value": "org.openschematic.connector.fabric.OpenSchematicMod"
+      }
+    ],
+    "client": [
+      {
+        "adapter": "kotlin",
+        "value": "org.openschematic.connector.fabric.client.OpenSchematicClientMod"
+      }
+    ],
+    "panellib_gpui": [
+      {
+        "adapter": "kotlin",
+        "value": "org.openschematic.connector.fabric.client.ui.OpenSchematicPanels"
+      }
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_min}",
+    "fabric-api": "*",
+    "fabric-language-kotlin": ">=${flk_min}",
+    "minecraft": "${minecraft_compat}",
+    "java": ">=${java_version}"
+  },
+  "custom": {
+    "panel-lib-gpui:native-host": "openschematic_host"
+  },
+  "suggests": {
+    "panellib_gpui": "*",
+    "litematica": "*",
+    "worldedit": "*"
+  }
+}
