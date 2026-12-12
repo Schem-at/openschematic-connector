@@ -2,7 +2,7 @@
 
 Multi-platform, multi-version Minecraft mod and server plugin for [OpenSchematic](https://openschematic.org).
 
-Browse, download, and upload Minecraft schematics directly from inside the game using GPU-accelerated panels ([panel-lib-gpui](https://github.com/Nano112/panel-lib-gpui)), with first-class Litematica and WorldEdit/FAWE integration and cross-platform client–server IPC.
+Browse, download, and upload Minecraft schematics directly from inside the game using GPU-accelerated panels ([panel-lib-gpui](https://github.com/Schem-at/panel-lib-gpui)), with first-class Litematica and WorldEdit/FAWE integration and cross-platform client–server IPC.
 
 ## Supported Platforms & Versions
 
@@ -59,7 +59,7 @@ By default, all builds connect to `https://openschematic.org`. To point at a sel
 - **Rust stable** (optional, only required to build `native/flow-runner` or `panel-lib-gpui`'s native host).
 - **Local `panel-lib-gpui` artifact** (until `panel-lib-gpui` is published to a public Maven repository):
   ```sh
-  git clone https://github.com/Nano112/panel-lib-gpui.git
+  git clone https://github.com/Schem-at/panel-lib-gpui.git
   cd panel-lib-gpui/fabric
   ./gradlew publishAllToMavenLocal
   ```

@@ -14,7 +14,7 @@ on:
 permissions: {}
 
 env:
-  PANEL_LIB_GPUI_REPO: Nano112/panel-lib-gpui
+  PANEL_LIB_GPUI_REPO: Schem-at/panel-lib-gpui
   PANEL_LIB_GPUI_REV: 850bd36c06b1774b6c7417582392ba6ef906ca8d
   FLOWNODES_REPO: Schem-at/FlowNodes
   FLOWNODES_EDITOR_REV: 719d7b45f5689d508626118928ddf3f493f4268c
