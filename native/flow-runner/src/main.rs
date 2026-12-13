@@ -23,7 +23,7 @@ use serde::Deserialize;
 use serde_json::{Map, Value, json};
 
 const RUNNER_VERSION: &str = env!("CARGO_PKG_VERSION");
-const FLOW_ENGINE_REV: &str = "v0.3.1";
+const FLOW_ENGINE_REV: &str = "v0.4.0";
 
 #[derive(Deserialize)]
 struct Request {

@@ -234,7 +234,7 @@ class LocalScriptWorkspace(val rootDir: Path) {
      * Ensures the workspace folder exists and regenerates `.openschematic/openschematic-flow.d.ts`,
      * `.openschematic/REFERENCE.md`, and `tsconfig.json` from [runner] when missing or version-changed.
      */
-    fun ensureInitialized(runner: FlowRunnerProcess? = null, specVersion: String = "v0.3.1") {
+    fun ensureInitialized(runner: FlowRunnerProcess? = null, specVersion: String = "v0.4.0") {
         Files.createDirectories(rootDir)
         Files.createDirectories(metaDir)
 

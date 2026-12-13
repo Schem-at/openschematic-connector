@@ -187,7 +187,7 @@ def main() -> int:
     parser.add_argument("--output-dir", required=True, type=Path, help="Directory to write release assets + manifest.json")
     parser.add_argument("--changelog", type=Path, default=Path("CHANGELOG.md"), help="Path to CHANGELOG.md")
     parser.add_argument("--gradle-properties", type=Path, default=Path("gradle.properties"), help="Path to gradle.properties")
-    parser.add_argument("--engine-tag", default="v0.3.1", help="Pinned FlowNodes tag for flow-runner")
+    parser.add_argument("--engine-tag", default="v0.4.0", help="Pinned FlowNodes tag for flow-runner")
     parser.add_argument("--repo", default=REPO, help="GitHub owner/repo")
     parser.add_argument(
         "--verify-changelog-top",

@@ -3,6 +3,22 @@
 version = 4
 
 [[package]]
+name = "ab_glyph"
+version = "0.2.33"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b197ad61b81eb8cd7e6feaab2e6c3bbca6c3a6f0ab37555c193658a7ff2bffe9"
+dependencies = [
+ "ab_glyph_rasterizer",
+ "owned_ttf_parser",
+]
+
+[[package]]
+name = "ab_glyph_rasterizer"
+version = "0.1.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "366ffbaa4442f4684d91e2cd7c5ea7c4ed8add41959a31447066e279e432b618"
+
+[[package]]
 name = "adler2"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -175,6 +191,15 @@ dependencies = [
  "cfg-if",
  "constant_time_eq",
  "cpufeatures",
+]
+
+[[package]]
+name = "blockpedia-core"
+version = "0.1.0"
+source = "git+https://github.com/Schem-at/Nucleation.git?tag=v0.17.0#8c2edb199217c3728d3a5ab2be439b0393a37ba5"
+dependencies = [
+ "flate2",
+ "serde_json",
 ]
 
 [[package]]
@@ -515,16 +540,18 @@ dependencies = [
 
 [[package]]
 name = "flow-api-spec"
-version = "0.3.1"
-source = "git+https://github.com/Schem-at/FlowNodes.git?tag=v0.3.1#5d2f1eab76826023b94b6f229f4ec75b3f77c6bc"
+version = "0.4.0"
+source = "git+https://github.com/Schem-at/FlowNodes.git?tag=v0.4.0#10b8b2292e559c7daa9e0ce3b7a4b0b6762038dd"
 
 [[package]]
 name = "flow-engine"
-version = "0.3.1"
-source = "git+https://github.com/Schem-at/FlowNodes.git?tag=v0.3.1#5d2f1eab76826023b94b6f229f4ec75b3f77c6bc"
+version = "0.4.0"
+source = "git+https://github.com/Schem-at/FlowNodes.git?tag=v0.4.0#10b8b2292e559c7daa9e0ce3b7a4b0b6762038dd"
 dependencies = [
+ "ab_glyph",
  "anyhow",
  "base64 0.22.1",
+ "flate2",
  "image",
  "indexmap",
  "mc-tick",
@@ -606,6 +633,12 @@ dependencies = [
  "color_quant",
  "weezl",
 ]
+
+[[package]]
+name = "glam"
+version = "0.27.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9e05e7e6723e3455f4818c7b26e855439f7546cf617ef669d1adedb8669e5cb9"
 
 [[package]]
 name = "gltf"
@@ -925,9 +958,10 @@ dependencies = [
 [[package]]
 name = "mc-tick"
 version = "0.1.0"
-source = "git+https://github.com/Schem-at/Nucleation.git?rev=06f02b814dc3962ffbfbdca2379167ba147e27e6#06f02b814dc3962ffbfbdca2379167ba147e27e6"
+source = "git+https://github.com/Schem-at/Nucleation.git?tag=v0.17.0#8c2edb199217c3728d3a5ab2be439b0393a37ba5"
 dependencies = [
  "blake3",
+ "blockpedia-core",
  "smallvec",
  "thiserror 2.0.21",
 ]
@@ -985,10 +1019,11 @@ dependencies = [
 
 [[package]]
 name = "nucleation"
-version = "0.14.1"
-source = "git+https://github.com/Schem-at/Nucleation.git?rev=06f02b814dc3962ffbfbdca2379167ba147e27e6#06f02b814dc3962ffbfbdca2379167ba147e27e6"
+version = "0.17.0"
+source = "git+https://github.com/Schem-at/Nucleation.git?tag=v0.17.0#8c2edb199217c3728d3a5ab2be439b0393a37ba5"
 dependencies = [
  "anyhow",
+ "base64 0.22.1",
  "bincode",
  "blake3",
  "bytemuck",
@@ -1010,6 +1045,7 @@ dependencies = [
  "rayon",
  "ron",
  "rustc-hash",
+ "schematic-mesher",
  "serde",
  "serde_json",
  "smol_str",
@@ -1022,8 +1058,9 @@ dependencies = [
 [[package]]
 name = "nucleation-hdl"
 version = "0.1.0"
-source = "git+https://github.com/Schem-at/Nucleation.git?rev=06f02b814dc3962ffbfbdca2379167ba147e27e6#06f02b814dc3962ffbfbdca2379167ba147e27e6"
+source = "git+https://github.com/Schem-at/Nucleation.git?tag=v0.17.0#8c2edb199217c3728d3a5ab2be439b0393a37ba5"
 dependencies = [
+ "blockpedia-core",
  "mc-tick",
 ]
 
@@ -1072,6 +1109,15 @@ name = "outref"
 version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1a80800c0488c3a21695ea981a54918fbb37abf04f4d0720c453632255e2ff0e"
+
+[[package]]
+name = "owned_ttf_parser"
+version = "0.25.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9940e65afd456f5d960fb31337ddc19f3ab0d29683527145bde9b68d6a1cf17f"
+dependencies = [
+ "ttf-parser",
+]
 
 [[package]]
 name = "oxc-browserslist"
@@ -1754,6 +1800,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
+name = "schematic-mesher"
+version = "0.2.2"
+source = "git+https://github.com/Schem-at/Schematic-Mesher.git?rev=36326fa7b7bb6d972401681333133353cd3294de#36326fa7b7bb6d972401681333133353cd3294de"
+dependencies = [
+ "glam",
+ "gltf-json",
+ "image",
+ "rayon",
+ "rustc-hash",
+ "serde",
+ "serde_json",
+ "thiserror 1.0.69",
+ "zip",
+]
+
+[[package]]
 name = "self_cell"
 version = "1.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2064,6 +2126,12 @@ dependencies = [
  "tracing-core",
  "tracing-log",
 ]
+
+[[package]]
+name = "ttf-parser"
+version = "0.25.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d2df906b07856748fa3f6e0ad0cbaa047052d4a7dd609e231c4f72cee8c36f31"
 
 [[package]]
 name = "unicode-id-start"
@@ -2451,6 +2519,7 @@ dependencies = [
  "flate2",
  "indexmap",
  "memchr",
+ "zopfli",
 ]
 
 [[package]]
@@ -2470,6 +2539,18 @@ name = "zmij_ecma"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "458b3e7a977f14499066b6bdb63d69da30ce337d6c160f077e6c575c82a44db9"
+
+[[package]]
+name = "zopfli"
+version = "0.8.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aaf7fc5d30c28483d93805c4a5e12b05bbb52407fa67c5f8bd552374cd01fb11"
+dependencies = [
+ "bumpalo",
+ "crc32fast",
+ "log",
+ "simd-adler32",
+]
 
 [[package]]
 name = "zune-core"
