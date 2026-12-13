@@ -102,7 +102,9 @@ jobs:
             ${{ matrix.strip_cmd }} "dist/${{ matrix.platform }}/${{ matrix.bin }}"
           fi
           gzip -9 -k "dist/${{ matrix.platform }}/${{ matrix.bin }}"
-          (cd dist && shasum -a 256 "${{ matrix.platform }}/${{ matrix.bin }}" "${{ matrix.platform }}/${{ matrix.bin }}.gz" > "${{ matrix.platform }}/SHA256SUMS.txt")
+          # Windows runners' Git Bash has sha256sum but no shasum; both print the same format.
+          if command -v sha256sum >/dev/null; then sha256=(sha256sum); else sha256=(shasum -a 256); fi
+          (cd dist && "${sha256[@]}" "${{ matrix.platform }}/${{ matrix.bin }}" "${{ matrix.platform }}/${{ matrix.bin }}.gz" > "${{ matrix.platform }}/SHA256SUMS.txt")
           cat "dist/${{ matrix.platform }}/SHA256SUMS.txt"
 
       - name: Upload flow-runner artifact
